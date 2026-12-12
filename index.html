@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regina ❤️ Ali</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:white;
+  min-height:100vh;
+  background:#160814;
+  overflow-x:hidden;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:30px 20px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.page::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(15,0,15,.65),rgba(70,0,35,.55));
+}
+
+.page>*{position:relative;z-index:1}
+.page.active{display:flex;animation:appear 1s}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+#p1{
+ background-image:url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=1200');
+}
+#p2{
+ background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1200');
+}
+#p3{
+ background-image:url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1200');
+}
+#p4{
+ background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200');
+}
+#p5{
+ background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200');
+}
+
+h1{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(48px,12vw,85px);
+ font-weight:400;
+ color:#ffb6d5;
+ text-shadow:0 0 20px #ff1675;
+ margin-bottom:20px;
+}
+
+h2{
+ font-size:25px;
+ margin:15px;
+}
+
+p{
+ font-size:15px;
+ line-height:1.9;
+ max-width:500px;
+ margin:12px auto;
+}
+
+.heart{
+ font-size:110px;
+ animation:beat 1s infinite;
+ filter:drop-shadow(0 0 20px #ff0066);
+}
+
+@keyframes beat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.18)}
+}
+
+button{
+ border:none;
+ padding:14px 30px;
+ border-radius:35px;
+ background:linear-gradient(45deg,#ff176b,#ff75a8);
+ color:white;
+ font-size:15px;
+ font-weight:600;
+ margin:12px;
+ cursor:pointer;
+ box-shadow:0 0 20px #ff2477;
+ transition:.35s;
+}
+
+button:hover{transform:scale(1.08)}
+
+input{
+ padding:15px;
+ border-radius:30px;
+ border:2px solid pink;
+ background:rgba(255,255,255,.15);
+ color:white;
+ text-align:center;
+ font-size:17px;
+ width:90%;
+ max-width:300px;
+ outline:none;
+ margin:15px;
+}
+
+input::placeholder{color:#ffe0ed}
+
+.letter{
+ background:rgba(255,255,255,.12);
+ backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,.3);
+ border-radius:20px;
+ padding:25px;
+ max-width:520px;
+}
+
+.small{
+ font-size:12px;
+ color:#ffd1e3;
+}
+
+#yes{background:#b14c75}
+#no{background:#ff176b}
+
+#music{
+ position:fixed;
+ top:15px;
+ right:15px;
+ z-index:10;
+ font-size:12px;
+ padding:10px 16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="music" onclick="toggleMusic()">♫ Play Melody</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+ <h1>Hello Regina ❤️</h1>
+ <div class="heart">💗</div>
+ <p>Someone has prepared a little surprise for you.</p>
+ <p>Are you ready to discover something special?</p>
+ <button onclick="next(2)">OPEN MY SURPRISE →</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+ <h1>A Secret For You</h1>
+ <div class="heart">❤️</div>
+ <h2>Unlock your special message</h2>
+ <p>Enter the secret password to continue.</p>
+
+ <input type="password" id="password" placeholder="Enter password">
+
+ <button onclick="unlock()">UNLOCK ❤️</button>
+ <p id="error" class="small"></p>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+ <h1>Regina...</h1>
+ <div class="heart">💕</div>
+ <h2>Are you in love with someone else?</h2>
+ <p>There is something Ali would really love to know.</p>
+
+ <div>
+  <button id="yes" onclick="chooseYes()">YES</button>
+  <button id="no" onclick="chooseNo()">NO</button>
+ </div>
+
+ <p id="answer" class="small"></p>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+ <h1>A Letter From Ali</h1>
+
+ <div class="letter">
+  <p>Dear Regina ❤️,</p>
+
+  <p>
+   I don't know the perfect words to describe how
+   special you are, but I wanted to take this
+   opportunity to tell you something.
+  </p>
+
+  <p>
+   You have a beauty that deserves appreciation,
+   and a presence that makes you stand out.
+  </p>
+
+  <p>
+   Ali would love the opportunity to know you
+   better, share beautiful moments with you,
+   laugh together and create meaningful memories.
+  </p>
+
+  <p>
+   He isn't asking you to rush anything.
+   He simply hopes you might give him a chance
+   to start something beautiful with you.
+  </p>
+
+  <p>
+   Every great relationship begins with two
+   people willing to understand each other.
+  </p>
+
+  <h2>With admiration,</h2>
+  <h1>Ali ❤️</h1>
+ </div>
+
+ <button onclick="next(5)">ONE LAST SURPRISE →</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+ <h1>Regina, You Are Special</h1>
+
+ <div class="heart">🌹</div>
+
+ <h2>A Little Appreciation</h2>
+
+ <div class="letter">
+  <p>
+   Your beauty deserves appreciation, your
+   personality deserves respect, and your
+   happiness deserves to be protected.
+  </p>
+
+  <p>
+   Never forget that you are someone worth
+   appreciating, not just for how you look,
+   but for the person you are.
+  </p>
+
+  <h1>Stay Beautiful ❤️</h1>
+  <p>Made with admiration by Ali.</p>
+ </div>
+
+ <button onclick="next(1)">REPLAY ❤️</button>
+</section>
+
+<script>
+const PASSWORD = "ALI2027";
+
+function next(number){
+ document.querySelectorAll('.page').forEach(p=>{
+   p.classList.remove('active');
+ });
+ document.getElementById('p'+number).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function unlock(){
+ const entered=document.getElementById('password').value;
+
+ if(entered===PASSWORD){
+   document.getElementById('error').textContent="";
+   next(3);
+ }else{
+   document.getElementById('error').textContent=
+   "Incorrect password. Try again ❤️";
+ }
+}
+
+let yesClicks=0;
+
+function chooseYes(){
+ yesClicks++;
+ const yes=document.getElementById('yes');
+ const no=document.getElementById('no');
+ yes.style.transform=`scale(${Math.max(.45,1-yesClicks*.12)})`;
+ no.style.transform=`scale(${Math.min(1.8,1+yesClicks*.15)})`;
+ document.getElementById('answer').textContent=
+ "Thank you for being honest. Your feelings matter. ❤️";
+}
+
+function chooseNo(){
+ document.getElementById('answer').textContent=
+ "Thank you for sharing your answer ❤️";
+ next(4);
+}
+
+// Original synthesized melody
+let audio;
+let musicPlaying=false;
+let melodyTimer;
+
+function toggleMusic(){
+ if(!audio){
+   audio=new (window.AudioContext||window.webkitAudioContext)();
+ }
+
+ if(musicPlaying){
+   clearInterval(melodyTimer);
+   musicPlaying=false;
+   document.getElementById('music').textContent="♫ Play Melody";
+   return;
+ }
+
+ audio.resume();
+ musicPlaying=true;
+ document.getElementById('music').textContent="♫ Pause Melody";
+
+ const notes=[392,440,523,440,349,392,440,523,494,440,392,349];
+ let i=0;
+
+ function playNote(){
+   if(!musicPlaying)return;
+
+   const oscillator=audio.createOscillator();
+   const gain=audio.createGain();
+
+   oscillator.type="sine";
+   oscillator.frequency.value=notes[i%notes.length];
+
+   gain.gain.setValueAtTime(.0001,audio.currentTime);
+   gain.gain.exponentialRampToValueAtTime(.08,audio.currentTime+.05);
+   gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.55);
+
+   oscillator.connect(gain);
+   gain.connect(audio.destination);
+
+   oscillator.start();
+   oscillator.stop(audio.currentTime+.6);
+   i++;
+ }
+
+ playNote();
+ melodyTimer=setInterval(playNote,650);
+}
+</script>
+
+</body>
+</html>
